@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Singer Sri Lanka | Electronics, Home Appliances &amp; Furniture</title>
+  <meta name="description" content="Singer Sri Lanka - shop electronics, home appliances, furniture, fitness equipment and Starlink. Demonstration homepage for an academic project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+/* ===== 1. VARIABLES (edit colours here) ===== */
+:root{
+  --red:#A50021; --red-bright:#E91E4D; --white:#FFFFFF; --dark:#333333; --light:#F5F5F5;
+  --radius:16px; --shadow:0 6px 20px rgba(0,0,0,.08); --shadow-lg:0 14px 34px rgba(165,0,33,.18);
+  --font-head:'Poppins',system-ui,sans-serif; --font-body:'Inter',system-ui,sans-serif;
+}
+
+/* ===== 2. BASE ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;font-family:var(--font-body);color:var(--dark);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.2;margin:0 0 .5rem}
+p{margin:0 0 1rem}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1200px,92%);margin-inline:auto}
+.center{text-align:center;margin-top:2rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--red);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid var(--red-bright);outline-offset:2px}
+.note{text-align:center;font-size:.85rem;color:#777;margin-top:1.5rem}
+
+/* ===== 3. BUTTONS ===== */
+.btn{display:inline-block;border:2px solid transparent;border-radius:999px;padding:.7rem 1.5rem;font-weight:600;font-size:.95rem;text-align:center;transition:.25s}
+.btn-lg{padding:.9rem 2rem;font-size:1.05rem}
+.btn-block{width:100%}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-bright);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-white{background:#fff;color:var(--red)}
+.btn-white:hover{background:var(--dark);color:#fff;transform:translateY(-2px)}
+.btn-outline{border-color:var(--red);color:var(--red);background:transparent}
+.btn-outline:hover{background:var(--red);color:#fff}
+.btn-outline-light{border-color:#fff;color:#fff}
+.btn-outline-light:hover{background:#fff;color:var(--red)}
+.btn-star{background:linear-gradient(90deg,#2b7bff,#7a5cff);color:#fff}
+.btn-star:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(60,100,255,.4)}
+
+/* ===== 4. HEADER ===== */
+.demo-bar{background:var(--dark);color:#ddd;text-align:center;font-size:.78rem;padding:.4rem 1rem}
+.site-header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.header-inner{display:flex;align-items:center;gap:1.5rem;padding:.9rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;flex-shrink:0}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--red-bright));color:#fff;display:grid;place-items:center;font:800 1.4rem var(--font-head)}
+.logo-text{font:800 1.45rem var(--font-head);letter-spacing:.08em;color:var(--red);display:flex;flex-direction:column;line-height:1}
+.logo-text small{font:500 .65rem var(--font-body);letter-spacing:.25em;color:var(--dark);text-transform:uppercase;margin-top:3px}
+.logo-light .logo-text{color:#fff}.logo-light .logo-text small{color:#ccc}
+.search{flex:1;display:flex;max-width:560px;border:2px solid var(--light);border-radius:999px;background:var(--light);overflow:hidden;transition:.25s}
+.search:focus-within{border-color:var(--red);background:#fff}
+.search input{flex:1;border:0;background:transparent;padding:.7rem 1.2rem;font:inherit;font-size:.92rem;min-width:0;outline:none}
+.search button{border:0;background:var(--red);color:#fff;padding:0 1.2rem;transition:.25s}
+.search button:hover{background:var(--red-bright)}
+.header-actions{display:flex;align-items:center;gap:1.2rem;margin-left:auto}
+.action-link{display:flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:500;position:relative;transition:color .2s}
+.action-link:hover{color:var(--red)}
+.cart-count{background:var(--red);color:#fff;border-radius:999px;font-size:.7rem;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.menu-toggle{display:none;background:none;border:0;padding:.4rem;flex-direction:column;gap:5px}
+.menu-toggle span{display:block;width:24px;height:2.5px;background:var(--dark);border-radius:2px;transition:.3s}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+
+/* ===== 5. NAVIGATION ===== */
+.main-nav{background:var(--red)}
+.nav-list{display:flex;flex-wrap:wrap;align-items:stretch}
+.nav-list>li{position:relative}
+.nav-list>li>a,.dropdown-trigger{display:flex;align-items:center;gap:.35rem;color:#fff;background:none;border:0;font-size:.88rem;font-weight:500;padding:.85rem .8rem;transition:.2s;white-space:nowrap}
+.nav-list>li>a:hover,.dropdown-trigger:hover,.nav-list>li>a.active{background:rgba(255,255,255,.15)}
+.nav-highlight{background:var(--red-bright)!important;font-weight:600!important}
+.dropdown-trigger i{width:7px;height:7px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translateY(-2px);transition:.25s}
+.dropdown{position:absolute;top:100%;left:0;min-width:220px;background:#fff;border-radius:0 0 12px 12px;box-shadow:var(--shadow);padding:.5rem 0;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s;z-index:50}
+.dropdown a{display:block;padding:.6rem 1.2rem;font-size:.9rem;transition:.2s}
+.dropdown a:hover{background:var(--light);color:var(--red);padding-left:1.5rem}
+@media (hover:hover) and (min-width:992px){
+  .has-dropdown:hover>.dropdown{opacity:1;visibility:visible;transform:none}
+}
+.has-dropdown.open>.dropdown{opacity:1;visibility:visible;transform:none}
+.has-dropdown.open>.dropdown-trigger i{transform:rotate(225deg) translateY(-2px)}
+
+/* ===== 6. HERO (full-width banner) ===== */
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(380px,46vw,560px);color:#fff;overflow:hidden;background:linear-gradient(135deg,#7d0019 0%,var(--red) 55%,#c4123a 100%)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center right}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(80,0,16,.88) 0%,rgba(110,0,24,.55) 42%,rgba(0,0,0,0) 75%)}
+.hero-inner{position:relative;z-index:2;padding:4rem 0 5rem}
+.hero-copy{max-width:520px}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;margin-bottom:.8rem}
+.hero h1 em{font-style:normal;color:#ffd1dc}
+.hero p{font-size:1.15rem;opacity:.95;margin-bottom:0}
+.hero-buttons{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+.hero .btn-primary{background:#fff;color:var(--red)}
+.hero .btn-primary:hover{background:var(--dark);color:#fff}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.18);padding:.35rem 1rem;border-radius:999px;font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:1rem}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* Logo image */
+.logo-img{height:48px;width:auto;display:block}
+.logo-light .logo-img{background:#fff;padding:6px 12px;border-radius:10px;height:52px}
+
+/* Image slots: built-in illustration, replaced by a photo if the file exists */
+.media{position:relative;display:block;aspect-ratio:10/7;overflow:hidden;background:linear-gradient(135deg,#ffffff 0%,#fde8ee 100%)}
+.media svg{fill:none;stroke:#A50021;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;position:absolute;inset:0;margin:auto;width:42%;height:auto;max-height:70%;transition:transform .4s}
+.media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto;border:0}
+.cat-card:hover .media svg,.product:hover .media svg{transform:scale(1.08)}
+.product-body h3 a:hover{color:var(--red)}
+
+/* ===== 7. TRUST STRIP ===== */
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem 1.5rem;margin-top:-2rem;position:relative;z-index:2}
+.trust-item{display:flex;align-items:center;gap:.8rem}
+.ti{font-size:1.7rem}
+.trust-item strong{display:block;font-size:.95rem}
+.trust-item small{color:#777}
+
+/* ===== 8. SECTIONS ===== */
+.section{padding:5rem 0}
+.section-alt{background:var(--light)}
+.section-head{text-align:center;max-width:620px;margin:0 auto 2.5rem}
+.section-head h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700}
+.section-head h2::after{content:"";display:block;width:60px;height:4px;border-radius:4px;background:var(--red);margin:.7rem auto 0}
+.section-head p{color:#666;margin-top:.8rem}
+.grid{display:grid;gap:1.5rem}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+
+/* Categories */
+.cat-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.3s}
+.cat-card img{width:100%;aspect-ratio:10/7;object-fit:cover;transition:transform .5s}
+.cat-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.cat-card:hover img{transform:scale(1.06)}
+.cat-card{display:block}
+.cat-card>img{overflow:hidden}
+.cat-body{padding:1.1rem 1.3rem}
+.cat-body h3{font-size:1.1rem}
+.cat-body span{color:var(--red);font-size:.88rem;font-weight:600}
+
+/* Brands */
+.brand-card{background:#fff;border-radius:var(--radius);padding:2.2rem 1rem;text-align:center;box-shadow:var(--shadow);border:2px solid transparent;transition:.3s}
+.brand-card:hover{border-color:var(--red);transform:translateY(-5px)}
+.brand-name{display:block;font:800 1.8rem var(--font-head);margin-bottom:.4rem}
+.brand-singer{color:var(--red);letter-spacing:.1em}
+.brand-samsung{color:#1428a0;letter-spacing:.12em;font-size:1.5rem}
+.brand-sisil{color:#0a8a4b;font-style:italic}
+.brand-dell{color:#007db8;letter-spacing:.15em}
+.brand-card small{color:#777}
+
+/* Promotions */
+.promo{border-radius:22px;padding:2rem;min-height:290px;display:flex;flex-direction:column;align-items:flex-start;transition:.3s;position:relative;overflow:hidden}
+.promo::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1)}
+.promo:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.promo h3{font-size:1.7rem;font-weight:700;margin:.8rem 0 .5rem}
+.promo p{flex:1;opacity:.9}
+.promo-tag{background:rgba(255,255,255,.2);padding:.3rem .9rem;border-radius:999px;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.promo-red{background:linear-gradient(135deg,var(--red),var(--red-bright));color:#fff}
+.promo-dark{background:linear-gradient(135deg,#222,#444);color:#fff}
+.promo-light{background:#fff;border:2px solid #f0d5dc;color:var(--dark)}
+.promo-light .promo-tag{background:#fde8ee;color:var(--red)}
+
+/* Products */
+.product{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;transition:.3s;display:flex;flex-direction:column}
+.product:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.product img{width:100%;aspect-ratio:13/9.5;object-fit:cover;background:#fff;border-bottom:1px solid var(--light)}
+.badge{position:absolute;top:14px;left:14px;background:var(--red-bright);color:#fff;font-size:.75rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;z-index:1}
+.product-body{padding:1.2rem 1.3rem 1.4rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.product-body small{color:#888;text-transform:uppercase;font-size:.7rem;letter-spacing:.08em}
+.product-body h3{font-size:1.05rem;font-weight:600;min-height:2.6em}
+.price{display:flex;align-items:baseline;gap:.6rem;margin:.3rem 0 .8rem}
+.price strong{font:700 1.3rem var(--font-head);color:var(--red)}
+.price s{color:#999;font-size:.85rem}
+.product .btn{margin-top:auto}
+
+/* Finance */
+.finance{background:var(--dark);color:#fff;padding:2.5rem 0}
+.finance-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.finance h2{font-size:1.7rem;color:#fff}
+.finance p{margin:0;color:#ccc}
+
+/* Starlink */
+.starlink{background:radial-gradient(circle at 15% 0%,#1a2a6c 0,transparent 45%),radial-gradient(circle at 90% 100%,#4a1d96 0,transparent 40%),#070b1f;color:#fff;padding:5rem 0;position:relative;overflow:hidden}
+.starlink::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:60px 60px;opacity:.07}
+.starlink .container{position:relative}
+.star-head{text-align:center;max-width:680px;margin:0 auto 2.5rem}
+.eyebrow-blue{background:rgba(80,130,255,.2);color:#9fc0ff}
+.star-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.star-head p{color:#b6c1e6}
+.star-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:2rem;backdrop-filter:blur(8px);transition:.3s}
+.star-card:hover{transform:translateY(-5px);border-color:#6f9bff;box-shadow:0 0 30px rgba(80,130,255,.3)}
+.star-card h3{font-size:1.5rem}
+.star-card p{color:#b6c1e6}
+.star-card li{padding:.25rem 0}
+.star-card li::before{content:"\25CF";color:#6f9bff;margin-right:.6rem;font-size:.6rem;vertical-align:middle}
+.star-info{margin-top:1.5rem}
+.info-tile{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.4rem;text-align:center;transition:.3s}
+.info-tile:hover{background:rgba(111,155,255,.18);transform:translateY(-4px)}
+.info-tile span{font-size:1.8rem}
+.info-tile h4{font-size:1rem;margin:.5rem 0 .3rem}
+.info-tile p{font-size:.85rem;color:#b6c1e6;margin:0}
+
+/* Services */
+.service-card{background:#fff;border:1px solid #eee;border-radius:var(--radius);padding:2rem 1.5rem;text-align:center;transition:.3s}
+.service-card:hover{border-color:var(--red);box-shadow:var(--shadow-lg);transform:translateY(-5px)}
+.icon-circle{width:64px;height:64px;border-radius:50%;background:#fde8ee;display:grid;place-items:center;font-size:1.7rem;margin:0 auto 1rem}
+.service-card h3{font-size:1.05rem}
+.service-card p{color:#666;font-size:.9rem;margin:0}
+
+/* Store locator */
+.locator{background:var(--light);padding:5rem 0}
+.locator-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.locator h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+.locator-copy p{color:#666;max-width:480px}
+.locator-form{display:flex;gap:.8rem;margin-top:1.5rem;flex-wrap:wrap}
+.locator-form input{flex:1;min-width:200px;border:2px solid #ddd;border-radius:999px;padding:.8rem 1.3rem;font:inherit;outline:none}
+.locator-form input:focus{border-color:var(--red)}
+.map-visual{position:relative;aspect-ratio:1.2/1;border-radius:28px;background:
+  linear-gradient(90deg,rgba(165,0,33,.07) 1px,transparent 1px) 0 0/40px 40px,
+  linear-gradient(rgba(165,0,33,.07) 1px,transparent 1px) 0 0/40px 40px,#fff;
+  box-shadow:var(--shadow);overflow:hidden;display:grid;place-items:center}
+.map-icon{width:34%;filter:drop-shadow(0 12px 14px rgba(165,0,33,.35));animation:float 3s ease-in-out infinite}
+.pin{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--red-bright);box-shadow:0 0 0 6px rgba(233,30,77,.2)}
+.pin1{top:18%;left:20%}.pin2{top:30%;right:18%}.pin3{bottom:22%;left:28%}.pin4{bottom:16%;right:24%}
+
+/* Footer */
+.footer{background:#1d1d1d;color:#ccc;padding-top:4rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:2.5rem;padding-bottom:3rem}
+.footer h3{color:#fff;font-size:1rem;margin-bottom:1rem}
+.footer li{margin-bottom:.55rem;font-size:.92rem}
+.footer a:hover{color:#fff;padding-left:3px}
+.footer a{transition:.2s}
+.footer-about{margin-top:1rem;font-size:.9rem}
+.footer-note{color:#888;font-size:.75rem}
+.social{display:flex;gap:.6rem;margin-top:1rem}
+.social a{width:38px;height:38px;border-radius:50%;background:#333;display:grid;place-items:center;font-weight:700;font-size:.85rem;transition:.25s}
+.social a:hover{background:var(--red);padding-left:0;transform:translateY(-3px)}
+.footer-bottom{border-top:1px solid #333;padding:1.2rem 0;font-size:.8rem;text-align:center}
+.footer-bottom p{margin:0}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:var(--dark);color:#fff;padding:.8rem 1.5rem;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:300;font-size:.9rem}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 9. RESPONSIVE ===== */
+@media (max-width:1100px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:991px){
+  .menu-toggle{display:flex}
+  .header-inner{flex-wrap:wrap;gap:.8rem 1rem}
+  .logo{order:2;margin-right:auto}
+  .menu-toggle{order:1}
+  .header-actions{order:3;margin-left:0}
+  .search{order:4;flex:1 1 100%;max-width:none}
+  .hide-sm{display:none}
+  .main-nav{display:none}
+  .main-nav.open{display:block}
+  .nav-list{flex-direction:column}
+  .nav-list>li>a,.dropdown-trigger{width:100%;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12)}
+  .dropdown{position:static;opacity:1;visibility:visible;transform:none;display:none;background:rgba(0,0,0,.18);box-shadow:none;border-radius:0}
+  .dropdown a{color:#fff;padding-left:2rem}
+  .dropdown a:hover{background:rgba(255,255,255,.1);color:#fff}
+  .has-dropdown.open>.dropdown{display:block}
+  .hero-inner{grid-template-columns:1fr;padding:3rem 0}
+  .hero::before{background:linear-gradient(90deg,rgba(80,0,16,.9),rgba(110,0,24,.6))}
+  .trust{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .locator-inner{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .action-link span:not(.cart-count){display:none}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .trust{grid-template-columns:1fr;margin-top:1rem}
+  .section,.starlink,.locator{padding:3.2rem 0}
+  .footer-grid{grid-template-columns:1fr}
+  .finance-inner{flex-direction:column;align-items:flex-start}
+  .demo-bar{font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="#A50021" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <symbol id="i-tv" viewBox="0 0 120 90"><rect x="8" y="10" width="104" height="60" rx="6"/><rect x="15" y="17" width="90" height="46" rx="3" fill="#E91E4D" fill-opacity=".12"/><path d="M40 80h40M60 70v10"/></symbol>
+  <symbol id="i-fridge" viewBox="0 0 120 90"><rect x="38" y="4" width="44" height="82" rx="6"/><path d="M38 34h44"/><path d="M46 16v10M46 42v14"/><circle cx="60" cy="50" r="0"/></symbol>
+  <symbol id="i-washer" viewBox="0 0 120 90"><rect x="28" y="6" width="64" height="80" rx="7"/><path d="M28 24h64"/><circle cx="60" cy="55" r="19"/><circle cx="60" cy="55" r="11" fill="#E91E4D" fill-opacity=".15"/><circle cx="40" cy="15" r="2"/><circle cx="50" cy="15" r="2"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 120 90"><rect x="24" y="12" width="72" height="46" rx="5"/><rect x="30" y="18" width="60" height="34" rx="2" fill="#E91E4D" fill-opacity=".12"/><path d="M10 68h100l-6 8H16z"/></symbol>
+  <symbol id="i-ac" viewBox="0 0 120 90"><rect x="8" y="16" width="104" height="38" rx="8"/><path d="M20 42h80M20 48h80"/><circle cx="96" cy="28" r="2"/><path d="M34 66c0 6-4 6-4 12M60 66c0 6-4 6-4 12M86 66c0 6-4 6-4 12" stroke-dasharray="1 7"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 120 90"><path d="M22 40V30a10 10 0 0 1 10-10h56a10 10 0 0 1 10 10v10"/><path d="M12 48a8 8 0 0 1 16 0v14h64V48a8 8 0 0 1 16 0v22H12z"/><path d="M26 70v8M94 70v8"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 120 90"><path d="M38 45h44"/><rect x="26" y="28" width="12" height="34" rx="3"/><rect x="82" y="28" width="12" height="34" rx="3"/><rect x="14" y="35" width="12" height="20" rx="3"/><rect x="94" y="35" width="12" height="20" rx="3"/></symbol>
+  </g>
+</svg>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Demo notice -->
+  <div class="demo-bar">Academic demonstration website. Prices shown are sample prices only, not verified current Singer prices.</div>
+
+  <!-- A. TOP HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a href="#top" class="logo" aria-label="Singer Sri Lanka home"><img class="logo-img" src="https://www.singerslfiles.com/images/singer-logos/singer_website_logo.png" alt="Singer Sri Lanka" height="48"></a>
+
+      <form class="search" role="search" action="#" onsubmit="return false;">
+        <label for="siteSearch" class="sr-only">Search products</label>
+        <input type="search" id="siteSearch" placeholder="Search for TVs, fridges, laptops, furniture...">
+        <button type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+      </form>
+
+      <div class="header-actions">
+        <a href="#" class="action-link">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          <span>Login / Register</span>
+        </a>
+        <a href="#" class="action-link hide-sm">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          <span>My Account</span>
+        </a>
+        <a href="#" class="action-link cart" aria-label="Shopping cart, 0 items">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></svg>
+          <span class="hide-sm">Cart</span>
+          <b class="cart-count" id="cartCount">0</b>
+        </a>
+      </div>
+    </div>
+
+    <!-- B. NAVIGATION BAR -->
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <ul class="container nav-list">
+        <li><a href="#top" class="active">Home</a></li>
+
+        <li class="has-dropdown">
+          <button class="dropdown-trigger" aria-expanded="false">Products <i aria-hidden="true"></i></button>
+          <ul class="dropdown">
+            <li><a href="#categories">Home Appliances</a></li>
+            <li><a href="#categories">TV &amp; Entertainment</a></li>
+            <li><a href="#categories">Fitness Equipment</a></li>
+            <li><a href="#categories">Furniture &amp; Other</a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <button class="dropdown-trigger" aria-expanded="false">Brands <i aria-hidden="true"></i></button>
+          <ul class="dropdown">
+            <li><a href="#brands">Singer</a></li>
+            <li><a href="#brands">Samsung</a></li>
+            <li><a href="#brands">Sisil</a></li>
+            <li><a href="#brands">Dell</a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <button class="dropdown-trigger" aria-expanded="false">Services <i aria-hidden="true"></i></button>
+          <ul class="dropdown">
+            <li><a href="#services">After-Sales Service</a></li>
+            <li><a href="#services">Warranty Information</a></li>
+            <li><a href="#services">FAQs</a></li>
+            <li><a href="#services">Contact Us</a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <button class="dropdown-trigger" aria-expanded="false">About Singer <i aria-hidden="true"></i></button>
+          <ul class="dropdown">
+            <li><a href="#footer">About Us</a></li>
+            <li><a href="#footer">Terms &amp; Conditions</a></li>
+            <li><a href="#footer">Privacy Policy</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#store-locator">Store Locator</a></li>
+        <li><a href="#offers" class="nav-highlight">Offers &amp; Promotions</a></li>
+        <li><a href="#">My Account</a></li>
+        <li><a href="#finance">Singer Finance</a></li>
+        <li><a href="#starlink">Starlink</a></li>
+        <li><a href="#store-locator">Service Centres</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- C. HERO BANNER -->
+    <section class="hero" id="top" aria-label="Featured promotion">
+      <!-- Hero banner image: save your banner as images/hero-banner.jpg (next to index.html) -->
+      <img class="hero-bg" src="https://pinpointtravel.store/singerimage/Modern%20Red-and-White%20Home%20Tech%20Showroom.png" alt="" onerror="this.remove()">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Upgrade your home.<br><em>Live smarter.</em></h1>
+          <p>Electronics, appliances and furniture with easy instalments.</p>
+          <div class="hero-buttons">
+            <a href="#featured" class="btn btn-primary btn-lg">Shop Now</a>
+            <a href="#offers" class="btn btn-outline-light btn-lg">View Offers</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="trust container" aria-label="Why shop with Singer">
+      <div class="trust-item"><span class="ti">&#128666;</span><div><strong>Free Delivery</strong><small>On selected orders</small></div></div>
+      <div class="trust-item"><span class="ti">&#128737;</span><div><strong>Warranty Support</strong><small>Genuine products</small></div></div>
+      <div class="trust-item"><span class="ti">&#128179;</span><div><strong>Easy Payments</strong><small>Cards &amp; instalments</small></div></div>
+      <div class="trust-item"><span class="ti">&#128222;</span><div><strong>Customer Care</strong><small>Always here to help</small></div></div>
+    </section>
+
+    <!-- D. SHOP BY CATEGORIES -->
+    <section class="section" id="categories" aria-labelledby="catTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="catTitle">Shop by Categories</h2>
+          <p>Everything for your home, entertainment and lifestyle.</p>
+        </div>
+        <div class="grid grid-4">
+          <a href="#" class="cat-card">
+            <div class="media"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#i-fridge"/></svg><img src="https://github.com/visionplus152-wq/PinPoint2026/blob/main/singerimage/image_6df5c576.jpg?raw=true" alt="Home appliances" loading="lazy" onerror="this.remove()"></div>
+            <div class="cat-body"><h3>Home Appliances</h3><span>Refrigerators, washers, ACs &rarr;</span></div>
+          </a>
+          <a href="#" class="cat-card">
+            <div class="media"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#i-tv"/></svg><img src="https://github.com/visionplus152-wq/PinPoint2026/blob/main/singerimage/tv%20&%20audi.jpg?raw=true" alt="Televisions and entertainment" loading="lazy" onerror="this.remove()"></div>
+            <div class="cat-body"><h3>TV &amp; Entertainment</h3><span>Smart TVs, audio, gaming &rarr;</span></div>
+          </a>
+          <a href="#" class="cat-card">
+            <div class="media"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#i-dumbbell"/></svg><img src="https://github.com/visionplus152-wq/PinPoint2026/blob/main/singerimage/fitness.jpg?raw=true" alt="Fitness equipment" loading="lazy" onerror="this.remove()"></div>
+            <div class="cat-body"><h3>Fitness Equipment</h3><span>Treadmills, bikes, weights &rarr;</span></div>
+          </a>
+          <a href="#" class="cat-card">
+            <div class="media"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#i-sofa"/></svg><img src="https://github.com/visionplus152-wq/PinPoint2026/blob/main/singerimage/furniture.jpg?raw=true" alt="Furniture and other products" loading="lazy" onerror="this.remove()"></div>
+            <div class="cat-body"><h3>Furniture &amp; Other</h3><span>Beds, sofas, dining sets &rarr;</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. FEATURED BRANDS -->
+    <section class="section section-alt" id="brands" aria-labelledby="brandTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="brandTitle">Featured Brands</h2>
+          <p>Trusted names, available under one roof.</p>
+        </div>
+        <div class="grid grid-4">
+          <a href="#" class="brand-card"><span class="brand-name brand-singer">SINGER</span><small>Our own trusted brand</small></a>
+          <a href="#" class="brand-card"><span class="brand-name brand-samsung">SAMSUNG</span><small>Mobile, TV &amp; appliances</small></a>
+          <a href="#" class="brand-card"><span class="brand-name brand-sisil">Sisil</span><small>Home &amp; kitchen essentials</small></a>
+          <a href="#" class="brand-card"><span class="brand-name brand-dell">DELL</span><small>Laptops &amp; computing</small></a>
+        </div>
+        <p class="note">Brand names are shown as text for demonstration. Add official logos only with permission.</p>
+      </div>
+    </section>
+
+    <!-- F. SPECIAL OFFERS & PROMOTIONS -->
+    <section class="section" id="offers" aria-labelledby="offerTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="offerTitle">Special Offers &amp; Promotions</h2>
+          <p>Great deals, seasonal savings and bank partner benefits.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="promo promo-red">
+            <span class="promo-tag">Special Offer</span>
+            <h3>Up to 30% off<br>home appliances</h3>
+            <p>Refresh your kitchen and laundry room with big savings.</p>
+            <a href="#" class="btn btn-white">Grab the Deal</a>
+          </article>
+          <article class="promo promo-dark">
+            <span class="promo-tag">Seasonal Promotion</span>
+            <h3>New Year<br>Mega Sale</h3>
+            <p>Limited-time prices on TVs, laptops and furniture.</p>
+            <a href="#" class="btn btn-primary">See Promotions</a>
+          </article>
+          <article class="promo promo-light">
+            <span class="promo-tag">Bank Offers</span>
+            <h3>0% instalments<br>with partner banks</h3>
+            <p>Choose from selected credit card plans at checkout.</p>
+            <a href="#finance" class="btn btn-outline">View Bank Offers</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. FEATURED PRODUCTS -->
+    <section class="section section-alt" id="featured" aria-labelledby="prodTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="prodTitle">Featured Products</h2>
+          <p>Sample prices in LKR for demonstration only.</p>
+        </div>
+        <div class="grid grid-3 grid-products">
+
+          <article class="product">
+            <span class="badge">-15%</span>
+            <a href="#" class="media" aria-label="55 inch smart television"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#i-tv"/></svg><img src="https://singerwebcdn.azureedge.net/resources/products/max/SLE55FMXE-02.jpg" alt="55 inch smart television" loading="lazy" onerror="this.remove()"></a>
+            <div class="product-body">
+              <small>TV &amp; Entertainment</small>
+              <h3><a href="#">55" 4K Smart LED Television</a></h3>
+              <div class="price"><strong>LKR 189,900</strong><s>LKR 223,400</s></div>
+              <button class="btn btn-primary btn-block add-to-cart" data-name="55-inch 4K Smart LED Television">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <a href="#" class="media" aria-label="Double door inverter refrigerator"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#i-fridge"/></svg><img src="https://github.com/visionplus152-wq/PinPoint2026/blob/main/singerimage/image_a9873946.jpg?raw=true" alt="Double door inverter refrigerator" loading="lazy" onerror="this.remove()"></a>
+            <div class="product-body">
+              <small>Home Appliances</small>
+              <h3><a href="#">Double Door Inverter Refrigerator</a></h3>
+              <div class="price"><strong>LKR 164,500</strong></div>
+              <button class="btn btn-primary btn-block add-to-cart" data-name="Double Door Inverter Refrigerator">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <span class="badge">Hot</span>
+            <a href="#" class="media" aria-label="Front load washing machine"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#i-washer"/></svg><img src="https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MTpmYTkwNjhkNzBkZDE1Mjg5OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAyZjNiZDEwMzM2ODowMDA2NjJmOTVjM2ZhYmJmEAIYASIKaW1hZ2UvanBlZw==" onerror="this.remove()"></a>
+            <div class="product-body">
+              <small>Home Appliances</small>
+              <h3><a href="#">8kg Front Load Washing Machine</a></h3>
+              <div class="price"><strong>LKR 142,000</strong><s>LKR 158,000</s></div>
+              <button class="btn btn-primary btn-block add-to-cart" data-name="8kg Front Load Washing Machine">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <a href="#" class="media" aria-label="14 inch laptop"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#i-laptop"/></svg><img src="https://singerwebcdn.azureedge.net/resources/products/normal/HON-X16-26-I5-16GB-512-01.webp" alt="14 inch laptop" loading="lazy" onerror="this.remove()"></a>
+            <div class="product-body">
+              <small>Computing</small>
+              <h3><a href="#">14" Business Laptop, 16GB RAM</a></h3>
+              <div class="price"><strong>LKR 245,000</strong></div>
+              <button class="btn btn-primary btn-block add-to-cart" data-name="14-inch Business Laptop">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <span class="badge">-10%</span>
+            <a href="#" class="media" aria-label="Inverter air conditioner"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#i-ac"/></svg><img src="https://singerwebcdn.azureedge.net/resources/products/normal/SL-ELITE18-01-20260330.webp" alt="Inverter air conditioner" loading="lazy" onerror="this.remove()"></a>
+            <div class="product-body">
+              <small>Home Appliances</small>
+              <h3><a href="#">12,000 BTU Inverter Air Conditioner</a></h3>
+              <div class="price"><strong>LKR 178,900</strong><s>LKR 198,800</s></div>
+              <button class="btn btn-primary btn-block add-to-cart" data-name="12,000 BTU Inverter Air Conditioner">Add to Cart</button>
+            </div>
+          </article>
+
+          <article class="product">
+            <a href="#" class="media" aria-label="Three seater sofa"><svg viewBox="0 0 120 90" aria-hidden="true"><use href="#i-sofa"/></svg><img src="https://singerwebcdn.azureedge.net/resources/products/normal/WF-DANISH-321-GR-S-01.webp" alt="Three seater sofa" loading="lazy" onerror="this.remove()"></a>
+            <div class="product-body">
+              <small>Furniture &amp; Other</small>
+              <h3><a href="#">Three-Seater Fabric Sofa</a></h3>
+              <div class="price"><strong>LKR 119,500</strong></div>
+              <button class="btn btn-primary btn-block add-to-cart" data-name="Three-Seater Fabric Sofa">Add to Cart</button>
+            </div>
+          </article>
+
+        </div>
+        <p class="note">Demonstration prices only. These are not verified current Singer prices.</p>
+      </div>
+    </section>
+
+    <!-- Singer Finance strip -->
+    <section class="finance" id="finance" aria-labelledby="finTitle">
+      <div class="container finance-inner">
+        <div>
+          <h2 id="finTitle">Singer Finance</h2>
+          <p>Own what you need today with flexible instalment plans designed for your budget.</p>
+        </div>
+        <a href="#" class="btn btn-white btn-lg">Learn About Finance</a>
+      </div>
+    </section>
+
+    <!-- H. STARLINK -->
+    <section class="starlink" id="starlink" aria-labelledby="starTitle">
+      <div class="container">
+        <div class="star-head">
+          <span class="eyebrow eyebrow-blue">Internet Everywhere</span>
+          <h2 id="starTitle">Starlink, available through Singer</h2>
+          <p>High-speed satellite internet for homes, businesses and remote locations across Sri Lanka.</p>
+        </div>
+
+        <div class="grid grid-2 star-products">
+          <article class="star-card">
+            <h3>Starlink Mini</h3>
+            <p>Compact and portable. Ideal for travel, camping and light use.</p>
+            <ul>
+              <li>Lightweight, easy to carry</li>
+              <li>Low power usage</li>
+              <li>Quick setup</li>
+            </ul>
+          </article>
+          <article class="star-card">
+            <h3>Starlink Standard</h3>
+            <p>Reliable connectivity for homes and small businesses.</p>
+            <ul>
+              <li>Wide coverage antenna</li>
+              <li>Suitable for streaming and work</li>
+              <li>Wi-Fi router included</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid grid-4 star-info">
+          <a href="#" class="info-tile"><span aria-hidden="true">&#128752;</span><h4>Product Features</h4><p>Speed, coverage and hardware details.</p></a>
+          <a href="#" class="info-tile"><span aria-hidden="true">&#128181;</span><h4>Packages &amp; Pricing</h4><p>Plans for home, business and travel.</p></a>
+          <a href="#" class="info-tile"><span aria-hidden="true">&#128295;</span><h4>Installation &amp; Setup</h4><p>Simple guidance to get online fast.</p></a>
+          <a href="#" class="info-tile"><span aria-hidden="true">&#10067;</span><h4>FAQs</h4><p>Answers to common questions.</p></a>
+        </div>
+
+        <div class="center"><a href="#" class="btn btn-star btn-lg">Explore Starlink</a></div>
+      </div>
+    </section>
+
+    <!-- I. SERVICES -->
+    <section class="section" id="services" aria-labelledby="servTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="servTitle">Services You Can Count On</h2>
+          <p>Support that continues long after your purchase.</p>
+        </div>
+        <div class="grid grid-4">
+          <a href="#" class="service-card"><span class="icon-circle">&#128736;</span><h3>After-Sales Service</h3><p>Repairs, maintenance and spare parts from trained technicians.</p></a>
+          <a href="#" class="service-card"><span class="icon-circle">&#128220;</span><h3>Warranty Information</h3><p>Check warranty terms and register your product.</p></a>
+          <a href="#" class="service-card"><span class="icon-circle">&#128172;</span><h3>FAQs</h3><p>Quick answers on orders, delivery and payments.</p></a>
+          <a href="#" class="service-card"><span class="icon-circle">&#9993;</span><h3>Contact Us</h3><p>Talk to our friendly customer care team.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- J. STORE LOCATOR -->
+    <section class="locator" id="store-locator" aria-labelledby="locTitle">
+      <div class="container locator-inner">
+        <div class="locator-copy">
+          <h2 id="locTitle">Find your nearest Singer store</h2>
+          <p>Visit a showroom or service centre near you to see products first-hand and talk to our team.</p>
+          <div class="locator-form">
+            <label for="cityInput" class="sr-only">Enter your city</label>
+            <input type="text" id="cityInput" placeholder="Enter your city or town">
+            <a href="#" class="btn btn-primary">Find a Store</a>
+          </div>
+        </div>
+        <div class="map-visual" aria-hidden="true">
+          <div class="pin pin1"></div><div class="pin pin2"></div><div class="pin pin3"></div><div class="pin pin4"></div>
+          <svg viewBox="0 0 200 200" class="map-icon"><path d="M100 10c-33 0-60 26-60 58 0 44 60 122 60 122s60-78 60-122c0-32-27-58-60-58z" fill="#A50021"/><circle cx="100" cy="68" r="22" fill="#fff"/></svg>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- K. FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#top" class="logo logo-light"><img class="logo-img" src="https://www.singerslfiles.com/images/singer-logos/singer_website_logo.png" alt="Singer Sri Lanka" height="52"></a>
+        <p class="footer-about">A leading retailer of electronics, home appliances, furniture and more.</p>
+        <div class="social" aria-label="Social media">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">in</a>
+          <a href="#" aria-label="YouTube">&#9654;</a>
+          <a href="#" aria-label="LinkedIn">li</a>
+        </div>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#services">Warranty Information</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Customer Support</h3>
+        <ul class="contact-list">
+          <li>Hotline: +94 XX XXX XXXX</li>
+          <li>Email: support@example.com</li>
+          <li>Mon - Sat, 9:00 AM - 6:00 PM</li>
+        </ul>
+        <small class="footer-note">Replace the placeholder contact details with official ones.</small>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; <span id="year">2026</span> Singer Sri Lanka concept homepage. Created for an academic digital marketing assignment; not the official website.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // Mobile menu toggle
+    var menuToggle = document.getElementById('menuToggle');
+    var mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click', function () {
+      var open = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+      menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+
+    // Dropdown menus (click / keyboard friendly; hover handled in CSS on desktop)
+    var dropdowns = document.querySelectorAll('.has-dropdown');
+    dropdowns.forEach(function (item) {
+      var trigger = item.querySelector('.dropdown-trigger');
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = item.classList.contains('open');
+        dropdowns.forEach(function (d) {
+          d.classList.remove('open');
+          d.querySelector('.dropdown-trigger').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+    document.addEventListener('click', function () {
+      dropdowns.forEach(function (d) {
+        d.classList.remove('open');
+        d.querySelector('.dropdown-trigger').setAttribute('aria-expanded', 'false');
+      });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        dropdowns.forEach(function (d) { d.classList.remove('open'); });
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Close mobile menu after choosing a link
+    mainNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Add-to-cart demo with toast message
+    var cartCount = document.getElementById('cartCount');
+    var toast = document.getElementById('toast');
+    var count = 0, toastTimer;
+    document.querySelectorAll('.add-to-cart').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        count++;
+        cartCount.textContent = count;
+        toast.textContent = btn.dataset.name + ' added to cart';
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+      });
+    });
+
+    // Highlight the current section in the nav
+    var homeLink = document.querySelector('.nav-list a.active');
+    window.addEventListener('scroll', function () {
+      if (homeLink) homeLink.classList.toggle('active', window.scrollY < 300);
+    }, { passive: true });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+  </script>
+</body>
+</html>
